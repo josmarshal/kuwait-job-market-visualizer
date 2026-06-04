@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuwait & GCC Job Market AI Exposure Visualizer (2026 - 2036)</title>
+  <meta name="description" content="An interactive treemap and presentation analyzing AI's impact on Kuwait's jobs, Kuwaitization policies, and salary projections.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="app-container">
+    <!-- Main Header -->
+    <header>
+      <div class="brand-section">
+        <h1 id="app-title">GCC / KUWAIT JOB RADAR <span class="badge">2026 edition</span></h1>
+      </div>
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-view="dashboard-view" id="nav-btn-dashboard">Interactive Visualizer</button>
+        <button class="nav-tab" data-view="presentation-view" id="nav-btn-presentation">Karpathy Theory & Outlook Deck</button>
+      </nav>
+    </header>
+
+    <!-- Main Content Areas -->
+    <main>
+      <!-- Section 1: Dashboard Visualizer -->
+      <section id="dashboard-view" class="view-section active">
+        <div class="controls-bar">
+          <div class="control-group">
+            <label for="searchJobs">Search Occupations</label>
+            <div class="search-input-wrapper">
+              <input type="text" id="searchJobs" placeholder="Type title or keyword...">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Color Mapping Layer</label>
+            <div class="layer-toggles">
+              <button class="layer-btn active" data-mode="exposure" id="btn-expo">AI Exposure</button>
+              <button class="layer-btn" data-mode="kuwaiti" id="btn-kuwaiti">Kuwaiti Share</button>
+              <button class="layer-btn" data-mode="expat" id="btn-expat">Expat Share</button>
+              <button class="layer-btn" data-mode="pay" id="btn-pay">Median Pay</button>
+              <button class="layer-btn" data-mode="education" id="btn-edu">Education</button>
+            </div>
+          </div>
+
+          <div class="legend-wrapper">
+            <span id="legendLow">Low</span>
+            <div class="legend-bar" id="legendBar"></div>
+            <span id="legendHigh">High</span>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Left Visualizer Treemap -->
+          <div class="visualizer-card">
+            <div class="visualizer-card-header">
+              <div class="visualizer-title">
+                <h2>Kuwait Economy Treemap</h2>
+                <p>Rectangle size represents workforce population. Colors match active metrics layer.</p>
+              </div>
+            </div>
+            <div class="canvas-container">
+              <canvas id="treemapCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Right Sidebar Analytics -->
+          <div class="analytics-panel">
+            <div class="card" id="card-total-jobs">
+              <h3>Active Workforce Represented</h3>
+              <div class="stat-value" id="statTotalJobs">—</div>
+              <div class="stat-sub">Sum of jobs in filtered occupations</div>
+            </div>
+            
+            <div class="card" id="card-avg-pay">
+              <h3>Weighted Median Pay</h3>
+              <div class="stat-value" id="statAvgPay">—</div>
+              <div class="stat-sub">KWD/Month (Nationals & Expats weighted)</div>
+            </div>
+
+            <div class="card" id="card-kuwaitization">
+              <h3>Kuwaiti Nationals Ratio</h3>
+              <div class="stat-value" id="statKuwaitiPct">—</div>
+              <div class="stat-sub">Average citizen representation</div>
+            </div>
+
+            <div class="card" id="card-ai-exposure">
+              <h3>Average AI Exposure Score</h3>
+              <div class="stat-value" id="statAvgExposure">—</div>
+              <div class="stat-sub">Score out of 10 (Higher = more exposed)</div>
+            </div>
+
+            <div class="card" id="card-legend-categories">
+              <h3>Industry Categories</h3>
+              <div class="category-list" id="categoryLegend">
+                <!-- Loaded dynamically by app.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Presentation Deck -->
+      <section id="presentation-view" class="view-section">
+        <div class="presentation-view">
+          <div class="slide-deck" id="slideDeckContainer">
+            
+            <!-- Slide 1: Cover -->
+            <div class="slide active" id="slide1">
+              <div class="slide-category">GCC Strategy Insight</div>
+              <h2>Kuwait Job Market in the AI Era<br><span style="color: var(--accent);">Adaptive Strategic Map (2026 - 2036)</span></h2>
+              <div class="slide-content">
+                <div class="slide-bullets">
+                  <div class="slide-bullet">
+                    <div class="bullet-num">1</div>
+                    <div class="bullet-text">
+                      <strong>Karpathy's Paradigm</strong>
+                      How digital work product creation dictates AI exposure globally, adapted specifically to Kuwait's socio-economic environment.
+                    </div>
+                  </div>
+                  <div class="slide-bullet">
+                    <div class="bullet-num">2</div>
+                    <div class="bullet-text">
+                      <strong>Dual Market Separation</strong>
+                      Mapping how public sector cushions citizens while private sectors accelerate automation, changing Kuwaitization formulas.
+                    </div>
+                  </div>
+                  <div class="slide-bullet">
+                    <div class="bullet-num">3</div>
+                    <div class="bullet-text">
+                      <strong>Strategic Foresight</strong>
+                      Empirical recommendations for the next generation of students and workers on navigating the next 5 to 10 years.
+                    </div>
+                  </div>
+                </div>
+                <div class="slide-graphic">
+                  <div class="slide-metric-card">
+                    <div class="slide-metric-title">GCC Workforce Examined</div>
+                    <div class="slide-metric-val">1.95 Million Active Jobs</div>
+                  </div>
+                  <div class="slide-metric-card" style="border-left-color: #00bcd4;">
+                    <div class="slide-metric-title">Critical Shift Window</div>
+                    <div class="slide-metric-val">2026 – 2031 (5 Years)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: The GCC Paradigm Shift -->
+            <div class="slide" id="slide2">
+              <div class="slide-category">GCC Dynamic Calibration</div>
+              <h2>Why the GCC Narrative is Different</h2>
+              <div class="slide-content">
+                <div class="slide-bullets">
+                  <div class="slide-bullet">
+                    <div class="bullet-num">1</div>
+                    <div class="bullet-text">
+                      <strong>The Public Sector Cushion</strong>
+                      In the West, high AI exposure equals rapid workforce downsizing. In Kuwait, the government sector (employing 90%+ citizens) acts as a social wealth distributor, leading to "functional friction" instead of mass unemployment.
+                    </div>
+                  </div>
+                  <div class="slide-bullet">
+                    <div class="bullet-num">2</div>
+                    <div class="bullet-text">
+                      <strong>The Expatriate Labor Buffer</strong>
+                      The private sector relies heavily on expatriate white-collar and blue-collar labor. White-collar expat roles (e.g., standard accounting, retail administration) will face aggressive automation first to drive business efficiency.
+                    </div>
+                  </div>
+                  <div class="slide-bullet">
+                    <div class="bullet-num">3</div>
+                    <div class="bullet-text">
+                      <strong>Kuwaitization Dilemma</strong>
+                      With AI automating entry-level administrative jobs, the traditional pipeline of placing fresh citizen graduates in basic desk jobs is broken. They must enter higher-skilled fields immediately.
+                    </div>
+                  </div>
+                </div>
+                <div class="slide-graphic">
+                  <div style="border-left: 3px solid #ff4081; padding-left: 15px; margin-bottom: 20px;">
+                    <p style="font-size: 14px; font-style: italic; color: var(--text-secondary);">
+                      "AI exposure is a measure of automation potential; in the GCC, sovereign policy determines actual deployment velocities."
+                    </p>
+                  </div>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 6px; text-align: center;">
+                      <div style="color: var(--accent); font-weight: bold; font-size: 18px;">92%</div>
+                      <div style="font-size: 10px; color: var(--text-muted);">Kuwaitis in Public Sector</div>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 6px; text-align: center;">
+                      <div style="color: #00bcd4; font-weight: bold; font-size: 18px;">88%</div>
+                      <div style="font-size: 10px; color: var(--text-muted);">Expatriates in Private Sector</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: Next 5 Years (2026 - 2031) -->
+            <div class="slide" id="slide3">
+              <div class="slide-category">5-Year Strategy Mapping</div>
+              <h2>Under Attack: Jobs Targeted (2026 - 2031)</h2>
+              <div class="slide-content">
+                <div class="slide-bullets">
+                  <div class="slide-bullet">
+                    <div class="bullet-num">1</div>
+                    <div class="bullet-text">
+                      <strong>Target 1: Call Centers and Front-Line Customer Ops</strong>
+                      Arabic LLMs calibrated with Gulf dialects are achieving 95%+ query resolution. Standard customer service agents will decline by over 70% in telecom and banking.
+                    </div>
+                  </div>
+                  <div class="slide-bullet">
+                    <div class="bullet-num">2</div>
+                    <div class="bullet-text">
+                      <strong>Target 2: Traditional Accounting and Auditing</strong>
+                      Rules-based financial reporting and routine transaction checking are being completely handled by enterprise AI platforms. Junior expatriate accountant roles will dry up.
+                    </div>
+                  </div>
+                  <div class="slide-bullet">
+                    <div class="bullet-num">3</div>
+                    <div class="bullet-text">
+                      <strong>Target 3: Junior Administrative Clerks</strong>
+                      The core paper-routing and archiving pipeline of government ministries is shifting to cloud-native smart agents, forcing a pivot from "admin" to "analytical coordinator".
+                    </div>
+                  </div>
+                </div>
+                <div class="slide-graphic">
+                  <h4 style="font-size: 13px; color: #fff; margin-bottom: 12px; text-transform: uppercase;">Highest 5-Year Impact Fields</h4>
+                  <div style="font-size: 12px; display: flex; flex-direction: column; gap: 8px;">
+                    <div>• Customer Support (Arabic Agents): <span style="color: #ff4081; font-weight: bold;">9.5/10 Risk</span></div>
+                    <div>• Bank Tellers & Clerks: <span style="color: #ff4081; font-weight: bold;">9.3/10 Risk</span></div>
+                    <div>• Software Code-Writers: <span style="color: #f59e0b; font-weight: bold;">9.2/10 (Shift to Architecture)</span></div>
+                    <div>• Data Entry Assistants: <span style="color: #ff4081; font-weight: bold;">9.8/10 Risk</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4: Next 10 Years (2031 - 2036) -->
+            <div class="slide" id="slide4">
+              <div class="slide-category">10-Year Vision Map</div>
+              <h2>The Autonomous Frontier (2031 - 2036)</h2>
+              <div class="slide-content">
+                <div class="slide-bullets">
+                  <div class="slide-bullet">
+                    <div class="bullet-num">1</div>
+                    <div class="bullet-text">
+                      <strong>Physical Robotics in Energy & Logistics</strong>
+                      As robotics hardware costs plunge, autonomous machinery will deploy inside petrochemical processing plants, logistics warehouses, and border ports, altering operator requirements.
+                    </div>
+                  </div>
+                  <div class="slide-bullet">
+                    <div class="bullet-num">2</div>
+                    <div class="bullet-text">
+                      <strong>Autonomous Transit Networks</strong>
+                      Self-driving transport containers and robotic delivery trucks will emerge on Kuwait's desert shipping lanes, and autonomous fleets will begin eating into driver jobs.
+                    </div>
+                  </div>
+                  <div class="slide-bullet">
+                    <div class="bullet-num">3</div>
+                    <div class="bullet-text">
+                      <strong>Cognitive Governance</strong>
+                      By 2035, Kuwait's ministries could transition to fully cognitive cloud environments where public policy simulations and urban planning adjustments are driven by deep AI predictive agents.
+                    </div>
+                  </div>
+                </div>
+                <div class="slide-graphic">
+                  <h4 style="font-size: 13px; color: #fff; margin-bottom: 12px; text-transform: uppercase;">Long-Term Automation Drivers</h4>
+                  <div style="background: rgba(124, 77, 255, 0.1); padding: 12px; border-radius: 8px; border: 1px solid var(--border-glow); font-size: 12px;">
+                    <strong>Kuwait Vision 2035 Integration</strong>
+                    Smart infrastructure upgrades, smart city developments (such as Silk City), and advanced utility management systems will require human-in-the-loop AI overseers, not basic manual supervisors.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 5: Strategic Advice -->
+            <div class="slide" id="slide5">
+              <div class="slide-category">Educational Foresight</div>
+              <h2>Strategic Guidance for the Next Generation</h2>
+              <div class="slide-content">
+                <div class="slide-bullets">
+                  <div class="slide-bullet">
+                    <div class="bullet-num">1</div>
+                    <div class="bullet-text">
+                      <strong>Double Down: High Touch + Complex Physical</strong>
+                      Fields requiring human relationships, surgical nursing care, physical construction site management, and localized legal advocacy are highly insulated.
+                    </div>
+                  </div>
+                  <div class="slide-bullet">
+                    <div class="bullet-num">2</div>
+                    <div class="bullet-text">
+                      <strong>Pivot: From "Developer" to "System Architect"</strong>
+                      Do not study syntax-only programming. Build capabilities in system design, database integration, cybersecurity audits, and AI orchestration.
+                    </div>
+                  </div>
+                  <div class="slide-bullet">
+                    <div class="bullet-num">3</div>
+                    <div class="bullet-text">
+                      <strong>Acquire: Domain Specific AI Mastery</strong>
+                      The petroleum engineer, medical doctor, and financial regulator will not be replaced, but those who are AI-enabled will completely displace those who are not.
+                    </div>
+                  </div>
+                </div>
+                <div class="slide-graphic">
+                  <h4 style="font-size: 13px; color: #fff; margin-bottom: 8px; text-transform: uppercase;">Safest High-Skill Paths</h4>
+                  <div style="font-size: 12px; display: flex; flex-direction: column; gap: 6px;">
+                    <div style="color: #10b981;">• Medical Doctors & Surgeons</div>
+                    <div style="color: #10b981;">• Registered Clinical Nurses</div>
+                    <div style="color: #10b981;">• Strategic Legal Advocates</div>
+                    <div style="color: #10b981;">• Energy/Petrochemical Modellers</div>
+                    <div style="color: #10b981;">• AI-Enabled Project Managers</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 6: Policy Recommendations -->
+            <div class="slide" id="slide6">
+              <div class="slide-category">Macroeconomic Policy</div>
+              <h2>Action Plan for Kuwait</h2>
+              <div class="slide-content">
+                <div class="slide-bullets">
+                  <div class="slide-bullet">
+                    <div class="bullet-num">1</div>
+                    <div class="bullet-text">
+                      <strong>Redesign Kuwaitization Incentives</strong>
+                      Tie private sector national quotas to technical and analytical jobs rather than generic administrative headcounts that will be automated.
+                    </div>
+                  </div>
+                  <div class="slide-bullet">
+                    <div class="bullet-num">2</div>
+                    <div class="bullet-text">
+                      <strong>Establish GCC Sovereign LLM Infrastructure</strong>
+                      Develop custom, secure Arabic-first LLM models localized for the legal, business, and educational terminology of Kuwait.
+                    </div>
+                  </div>
+                  <div class="slide-bullet">
+                    <div class="bullet-num">3</div>
+                    <div class="bullet-text">
+                      <strong>Public Administration Upskilling</strong>
+                      Deploy nationwide reskilling initiatives to transition citizen public officers into data analysts and strategic managers, raising overall public service quality.
+                    </div>
+                  </div>
+                </div>
+                <div class="slide-graphic">
+                  <h4 style="font-size: 13px; color: #fff; margin-bottom: 8px; text-transform: uppercase;">Vision 2035 Target</h4>
+                  <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.4;">
+                    Transforming Kuwait's human capital into a highly analytical, digital-first workforce capable of steering automated systems, rather than competing against them.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Slider Controls -->
+          <div class="slide-controls">
+            <button class="slide-nav-btn" id="prevSlide">← Previous</button>
+            <div class="slide-indicators">
+              <!-- Dots added dynamically -->
+            </div>
+            <div style="display: flex; align-items: center; gap: 15px;">
+              <span class="keyboard-hint">Use Left/Right Keys</span>
+              <span id="slideNum" style="font-family: var(--font-mono); font-size: 12px; font-weight: bold;">1 of 6</span>
+            </div>
+            <button class="slide-nav-btn" id="nextSlide">Next →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Hover Tooltip -->
+  <div id="tooltip"></div>
+
+  <!-- Load Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
